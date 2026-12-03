@@ -206,7 +206,15 @@ TruthFrame/
 
 ---
 
-## Limitations & Future Scope
+### Project Scope and Limitations
 
-- **Current Limitations:** Small 106-video dataset (`37` train / `8` val / `8` test pairs); `50.0%` held-out test accuracy; frozen ImageNet backbone without face-region cropping; coarse `7×7` Grad-CAM attribution; no audio deepfake or lip-sync analysis.
-- **Future Scope:** Face-aligned temporal cropping (e.g., RetinaFace/MTCNN + fine-tuned spatio-temporal backbones), training on larger benchmarks (FaceForensics++, Celeb-DF, DFDC), multi-modal audio-visual forensics, and larger validation sets for statistically grounded probability calibration.
+TruthFrame AI is an experimental deepfake video analysis platform designed to identify potential video manipulations using a CNN-LSTM-based deep learning model.
+
+The system analyses sampled video frames and provides:
+- REAL, FAKE, or INCONCLUSIVE predictions.
+- Prediction scores and confidence information.
+- Grad-CAM-based visual explanations.
+- Temporal and forensic metadata analysis.
+- Downloadable PDF analysis reports.
+
+**Limitations:** The current model was evaluated on a small dataset, and its measured test accuracy was approximately 50%. Therefore, its predictions should be treated as preliminary screening results rather than definitive proof of authenticity or manipulation. Performance may vary on unseen videos and real-world content.
