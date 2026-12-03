@@ -1,0 +1,672 @@
+{
+  "generated_at": "2026-12-03T09:37:47.304744+00:00",
+  "model": {
+    "name": "TruthFrame_CNN_LSTM",
+    "version": "1.0.0",
+    "file": "models/truthframe_cnn_lstm.keras",
+    "architecture": "MobileNetV2 (ImageNet frozen) + LSTM(128) + Dropout(0.4) + Dense(1, sigmoid)",
+    "total_params": 2979521,
+    "input_shape": [
+      10,
+      224,
+      224,
+      3
+    ],
+    "training_history_available": false,
+    "training_history_note": "No saved per-epoch training history file exists in the repository; metrics below are measured directly from the preserved trained weights."
+  },
+  "dataset": {
+    "total_videos": 106,
+    "readable_videos": 106,
+    "total_pairs": 53,
+    "pair_aware_splitting": true,
+    "splits": {
+      "train": {
+        "videos": 74,
+        "pairs": 37,
+        "real": 37,
+        "fake": 37
+      },
+      "validation": {
+        "videos": 16,
+        "pairs": 8,
+        "real": 8,
+        "fake": 8
+      },
+      "test": {
+        "videos": 16,
+        "pairs": 8,
+        "real": 8,
+        "fake": 8
+      }
+    }
+  },
+  "validation_metrics": {
+    "sample_count": 16,
+    "class_distribution": {
+      "REAL": 8,
+      "FAKE": 8
+    },
+    "threshold": 0.5,
+    "accuracy": 0.5,
+    "precision": 0.5,
+    "recall": 0.375,
+    "f1_score": 0.4286,
+    "roc_auc": 0.6094,
+    "brier_score": 0.2572,
+    "confusion_matrix": {
+      "labels": [
+        "REAL",
+        "FAKE"
+      ],
+      "matrix": [
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "tn": 5,
+      "fp": 3,
+      "fn": 5,
+      "tp": 3
+    },
+    "classification_report": {
+      "REAL": {
+        "precision": 0.5,
+        "recall": 0.625,
+        "f1-score": 0.5555555555555556,
+        "support": 8.0
+      },
+      "FAKE": {
+        "precision": 0.5,
+        "recall": 0.375,
+        "f1-score": 0.42857142857142855,
+        "support": 8.0
+      },
+      "accuracy": 0.5,
+      "macro avg": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1-score": 0.4920634920634921,
+        "support": 16.0
+      },
+      "weighted avg": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1-score": 0.4920634920634921,
+        "support": 16.0
+      }
+    },
+    "roc_curve": {
+      "fpr": [
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.5,
+        0.75,
+        0.75,
+        0.875,
+        0.875,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        0.125,
+        0.375,
+        0.375,
+        0.75,
+        0.75,
+        0.875,
+        0.875,
+        1.0,
+        1.0
+      ],
+      "thresholds": [
+        1.0,
+        0.6709,
+        0.6133,
+        0.4733,
+        0.4324,
+        0.3866,
+        0.3453,
+        0.3429,
+        0.2635,
+        0.2333
+      ]
+    },
+    "inconclusive_band_analysis": {
+      "low": 0.42,
+      "high": 0.58,
+      "inconclusive_count": 4,
+      "decided_count": 12,
+      "decided_accuracy": 0.5833
+    },
+    "probability_summary": {
+      "min": 0.2333,
+      "max": 0.6709,
+      "mean": 0.4658,
+      "std": 0.131
+    },
+    "samples": [
+      {
+        "index": 0,
+        "filename": "v11.mp4",
+        "pair_id": 11,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.4733,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "INCONCLUSIVE",
+        "correct_at_050": true
+      },
+      {
+        "index": 1,
+        "filename": "v14.mp4",
+        "pair_id": 14,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.6026,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "FAKE",
+        "correct_at_050": false
+      },
+      {
+        "index": 2,
+        "filename": "v15.mp4",
+        "pair_id": 15,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.4116,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "REAL",
+        "correct_at_050": true
+      },
+      {
+        "index": 3,
+        "filename": "v34.mp4",
+        "pair_id": 34,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.3429,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "REAL",
+        "correct_at_050": true
+      },
+      {
+        "index": 4,
+        "filename": "v40.mp4",
+        "pair_id": 40,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.2333,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "REAL",
+        "correct_at_050": true
+      },
+      {
+        "index": 5,
+        "filename": "v43.mp4",
+        "pair_id": 43,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.5936,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "FAKE",
+        "correct_at_050": false
+      },
+      {
+        "index": 6,
+        "filename": "v49.mp4",
+        "pair_id": 49,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.5939,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "FAKE",
+        "correct_at_050": false
+      },
+      {
+        "index": 7,
+        "filename": "v7.mp4",
+        "pair_id": 7,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.3866,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "REAL",
+        "correct_at_050": true
+      },
+      {
+        "index": 8,
+        "filename": "vs11.mp4",
+        "pair_id": 11,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.4324,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "INCONCLUSIVE",
+        "correct_at_050": false
+      },
+      {
+        "index": 9,
+        "filename": "vs14.mp4",
+        "pair_id": 14,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.6165,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "FAKE",
+        "correct_at_050": true
+      },
+      {
+        "index": 10,
+        "filename": "vs15.mp4",
+        "pair_id": 15,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.4362,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "INCONCLUSIVE",
+        "correct_at_050": false
+      },
+      {
+        "index": 11,
+        "filename": "vs34.mp4",
+        "pair_id": 34,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.4376,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "INCONCLUSIVE",
+        "correct_at_050": false
+      },
+      {
+        "index": 12,
+        "filename": "vs40.mp4",
+        "pair_id": 40,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.2635,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "REAL",
+        "correct_at_050": false
+      },
+      {
+        "index": 13,
+        "filename": "vs43.mp4",
+        "pair_id": 43,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.6709,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "FAKE",
+        "correct_at_050": true
+      },
+      {
+        "index": 14,
+        "filename": "vs49.mp4",
+        "pair_id": 49,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.6133,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "FAKE",
+        "correct_at_050": true
+      },
+      {
+        "index": 15,
+        "filename": "vs7.mp4",
+        "pair_id": 7,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.3453,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "REAL",
+        "correct_at_050": false
+      }
+    ]
+  },
+  "test_metrics": {
+    "sample_count": 16,
+    "class_distribution": {
+      "REAL": 8,
+      "FAKE": 8
+    },
+    "threshold": 0.5,
+    "accuracy": 0.5,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1_score": 0.5,
+    "roc_auc": 0.5469,
+    "brier_score": 0.2521,
+    "confusion_matrix": {
+      "labels": [
+        "REAL",
+        "FAKE"
+      ],
+      "matrix": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "tn": 4,
+      "fp": 4,
+      "fn": 4,
+      "tp": 4
+    },
+    "classification_report": {
+      "REAL": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1-score": 0.5,
+        "support": 8.0
+      },
+      "FAKE": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1-score": 0.5,
+        "support": 8.0
+      },
+      "accuracy": 0.5,
+      "macro avg": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1-score": 0.5,
+        "support": 16.0
+      },
+      "weighted avg": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1-score": 0.5,
+        "support": 16.0
+      }
+    },
+    "roc_curve": {
+      "fpr": [
+        0.0,
+        0.0,
+        0.125,
+        0.125,
+        0.25,
+        0.25,
+        0.375,
+        0.375,
+        0.625,
+        0.625,
+        0.75,
+        0.75,
+        0.875,
+        0.875,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        0.125,
+        0.125,
+        0.25,
+        0.25,
+        0.375,
+        0.375,
+        0.5,
+        0.5,
+        0.75,
+        0.75,
+        0.875,
+        0.875,
+        1.0,
+        1.0
+      ],
+      "thresholds": [
+        1.0,
+        0.7162,
+        0.6272,
+        0.6095,
+        0.5851,
+        0.5773,
+        0.5686,
+        0.5414,
+        0.4947,
+        0.4587,
+        0.4075,
+        0.3517,
+        0.3489,
+        0.3357,
+        0.3154
+      ]
+    },
+    "inconclusive_band_analysis": {
+      "low": 0.42,
+      "high": 0.58,
+      "inconclusive_count": 7,
+      "decided_count": 9,
+      "decided_accuracy": 0.5556
+    },
+    "probability_summary": {
+      "min": 0.3154,
+      "max": 0.7162,
+      "mean": 0.4961,
+      "std": 0.1152
+    },
+    "samples": [
+      {
+        "index": 0,
+        "filename": "v10.mp4",
+        "pair_id": 10,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.5319,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "INCONCLUSIVE",
+        "correct_at_050": false
+      },
+      {
+        "index": 1,
+        "filename": "v16.mp4",
+        "pair_id": 16,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.5851,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "FAKE",
+        "correct_at_050": false
+      },
+      {
+        "index": 2,
+        "filename": "v17.mp4",
+        "pair_id": 17,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.3154,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "REAL",
+        "correct_at_050": true
+      },
+      {
+        "index": 3,
+        "filename": "v22.mp4",
+        "pair_id": 22,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.3489,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "REAL",
+        "correct_at_050": true
+      },
+      {
+        "index": 4,
+        "filename": "v23.mp4",
+        "pair_id": 23,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.4075,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "REAL",
+        "correct_at_050": true
+      },
+      {
+        "index": 5,
+        "filename": "v25.mp4",
+        "pair_id": 25,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.4947,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "INCONCLUSIVE",
+        "correct_at_050": true
+      },
+      {
+        "index": 6,
+        "filename": "v46.mp4",
+        "pair_id": 46,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.6272,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "FAKE",
+        "correct_at_050": false
+      },
+      {
+        "index": 7,
+        "filename": "v52.mp4",
+        "pair_id": 52,
+        "true_label": "REAL",
+        "predicted_fake_prob": 0.5686,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "INCONCLUSIVE",
+        "correct_at_050": false
+      },
+      {
+        "index": 8,
+        "filename": "vs10.mp4",
+        "pair_id": 10,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.4677,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "INCONCLUSIVE",
+        "correct_at_050": false
+      },
+      {
+        "index": 9,
+        "filename": "vs16.mp4",
+        "pair_id": 16,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.5773,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "INCONCLUSIVE",
+        "correct_at_050": true
+      },
+      {
+        "index": 10,
+        "filename": "vs17.mp4",
+        "pair_id": 17,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.3517,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "REAL",
+        "correct_at_050": false
+      },
+      {
+        "index": 11,
+        "filename": "vs22.mp4",
+        "pair_id": 22,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.3357,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "REAL",
+        "correct_at_050": false
+      },
+      {
+        "index": 12,
+        "filename": "vs23.mp4",
+        "pair_id": 23,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.4587,
+        "predicted_class_at_050": "REAL",
+        "band_verdict": "INCONCLUSIVE",
+        "correct_at_050": false
+      },
+      {
+        "index": 13,
+        "filename": "vs25.mp4",
+        "pair_id": 25,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.7162,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "FAKE",
+        "correct_at_050": true
+      },
+      {
+        "index": 14,
+        "filename": "vs46.mp4",
+        "pair_id": 46,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.6095,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "FAKE",
+        "correct_at_050": true
+      },
+      {
+        "index": 15,
+        "filename": "vs52.mp4",
+        "pair_id": 52,
+        "true_label": "FAKE",
+        "predicted_fake_prob": 0.5414,
+        "predicted_class_at_050": "FAKE",
+        "band_verdict": "INCONCLUSIVE",
+        "correct_at_050": true
+      }
+    ]
+  },
+  "calibration_and_thresholds": {
+    "fitted_on_split": "validation",
+    "validation_sample_count": 16,
+    "experimental_notice": "Threshold selection and Platt calibration were investigated strictly on the 16-video validation split (never the test set). Because n=16 is very small, both the INCONCLUSIVE band [0.42, 0.58] and Platt scaling parameters are strictly experimental.",
+    "selected_decision_threshold": 0.5,
+    "inconclusive_low": 0.42,
+    "inconclusive_high": 0.58,
+    "threshold_sweep": [
+      {
+        "threshold": 0.35,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 0.75,
+        "f1_score": 0.6
+      },
+      {
+        "threshold": 0.4,
+        "accuracy": 0.5625,
+        "precision": 0.5455,
+        "recall": 0.75,
+        "f1_score": 0.6316
+      },
+      {
+        "threshold": 0.45,
+        "accuracy": 0.4375,
+        "precision": 0.4286,
+        "recall": 0.375,
+        "f1_score": 0.4
+      },
+      {
+        "threshold": 0.5,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 0.375,
+        "f1_score": 0.4286
+      },
+      {
+        "threshold": 0.55,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 0.375,
+        "f1_score": 0.4286
+      },
+      {
+        "threshold": 0.6,
+        "accuracy": 0.625,
+        "precision": 0.75,
+        "recall": 0.375,
+        "f1_score": 0.5
+      }
+    ],
+    "platt_scaling": {
+      "coef": 0.17806,
+      "intercept": 0.026585,
+      "validation_brier_raw": 0.2572,
+      "validation_brier_calibrated": 0.2484
+    }
+  },
+  "limitations": [
+    "Preliminary benchmark only: the held-out test set contains only 16 videos (8 REAL / 8 FAKE across 8 pairs).",
+    "Measured test accuracy at threshold 0.50 is 50.0% (ROC-AUC 0.5469), indicating near-chance generalization on unseen pairs.",
+    "Validation split also contains only 16 videos (8 REAL / 8 FAKE), so calibration and INCONCLUSIVE bands are experimental.",
+    "MobileNetV2 backbone weights are frozen from ImageNet pretraining, with only temporal LSTM(128) and Dense(1) layers trained on 37 video pairs.",
+    "Do not use this model as definitive proof of video authenticity or deepfake manipulation."
+  ]
+}
